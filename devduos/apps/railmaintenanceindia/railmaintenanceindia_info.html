@@ -1,0 +1,1342 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Rail Maintenance India | Track Machine Game by DevDuo Software</title>
+    <meta name="description"
+        content="Drive heavy track machines out of your depot, obey signals, stop at the flagman and fix the line: tamping, sleeper renewal, ballast cleaning, rail grinding, overhead wire repair, landslides and derailment rescue.">
+    <meta property="og:title" content="Rail Maintenance India">
+    <meta property="og:description" content="Drive track machines. Fix the line. Keep the trains running.">
+    <meta property="og:image" content="screens/trailer-poster.jpg">
+    <meta name="theme-color" content="#0b0f0c">
+    <link rel="icon"
+        href="screens/icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #0b0f0c;
+            --bg-2: #121a14;
+            --bg-3: #19241b;
+            --line: #26352a;
+            --text: #eef3ee;
+            --soft: #bccabd;
+            --mute: #85978a;
+            --amber: #f5a524;
+            --amber-2: #ffc861;
+            --green: #22c55e;
+            --red: #ef4444;
+            --board: #f6c400;
+            --display: "Archivo", system-ui, sans-serif;
+            --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            --hindi: "Noto Sans Devanagari", "Mangal", sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--sans);
+            font-size: 1rem;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        a {
+            color: inherit;
+        }
+
+        img,
+        video {
+            max-width: 100%;
+            display: block;
+        }
+
+        :focus-visible {
+            outline: 2px solid var(--amber);
+            outline-offset: 3px;
+            border-radius: 6px;
+        }
+
+        .wrap {
+            width: min(1180px, 90vw);
+            margin: 0 auto;
+        }
+
+        /* ---------- Nav ---------- */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            padding-top: env(safe-area-inset-top, 0px);
+            background: rgba(11, 15, 12, .85);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .nav .wrap {
+            height: 66px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .studio {
+            display: flex;
+            align-items: center;
+            gap: .6rem;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: .95rem;
+        }
+
+        .studio img {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: .25rem;
+            font-size: .9rem;
+        }
+
+        .tabs a {
+            text-decoration: none;
+            color: var(--mute);
+            padding: .45rem .85rem;
+            border-radius: 999px;
+            font-weight: 500;
+            transition: color .2s;
+        }
+
+        .tabs a:hover {
+            color: var(--text);
+        }
+
+        .tabs a[aria-current="page"] {
+            background: var(--amber);
+            color: #1b1100;
+        }
+
+        /* ---------- Hero ---------- */
+        .hero {
+            position: relative;
+            padding: 4.5rem 0 3.5rem;
+            overflow: hidden;
+            background:
+                radial-gradient(50% 60% at 85% 0%, rgba(245, 165, 36, .16), transparent 70%),
+                radial-gradient(40% 60% at 0% 100%, rgba(34, 197, 94, .08), transparent 70%);
+        }
+
+        .hero-top {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 2rem;
+            align-items: end;
+            margin-bottom: 2.5rem;
+        }
+
+        .app-id {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .app-id img {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(245, 165, 36, .25);
+        }
+
+        .app-id strong {
+            display: block;
+        }
+
+        .app-id span {
+            color: var(--mute);
+            font-size: .9rem;
+        }
+
+        h1 {
+            font-family: var(--display);
+            font-weight: 900;
+            font-size: clamp(2.6rem, 6.2vw, 5rem);
+            line-height: .98;
+            letter-spacing: -.03em;
+            text-transform: uppercase;
+            margin: 0 0 1rem;
+        }
+
+        h1 span {
+            color: var(--amber);
+        }
+
+        .lede {
+            font-size: 1.12rem;
+            color: var(--soft);
+            max-width: 58ch;
+            margin: 0;
+        }
+
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: .75rem;
+            min-width: 230px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: .5rem;
+            padding: .9rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: .97rem;
+            text-decoration: none;
+            transition: transform .2s, border-color .2s;
+        }
+
+        .btn-amber {
+            background: linear-gradient(180deg, var(--amber-2), var(--amber));
+            color: #1b1100;
+            box-shadow: 0 10px 28px rgba(245, 165, 36, .3);
+        }
+
+        .btn-amber:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-line {
+            border: 1px solid var(--line);
+            background: var(--bg-2);
+        }
+
+        .btn-line:hover {
+            border-color: var(--amber);
+        }
+
+        .screen {
+            border-radius: 22px;
+            padding: 8px;
+            background: #000;
+            border: 1px solid #2c3d30;
+            box-shadow: 0 40px 80px rgba(0, 0, 0, .55);
+        }
+
+        .screen video,
+        .screen img {
+            width: 100%;
+            aspect-ratio: 2400 / 1080;
+            object-fit: cover;
+            border-radius: 15px;
+            background: var(--bg-2);
+        }
+
+        .boards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .75rem;
+            margin-top: 1.5rem;
+            justify-content: center;
+        }
+
+        .board {
+            background: var(--board);
+            color: #111;
+            border: 3px solid #111;
+            border-radius: 4px;
+            padding: .3rem 1rem .35rem;
+            text-align: center;
+            line-height: 1.15;
+            box-shadow: 0 6px 0 #4a3a00;
+            min-width: 150px;
+        }
+
+        .board .hi {
+            display: block;
+            font-family: var(--hindi);
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+
+        .board .en {
+            display: block;
+            font-family: var(--display);
+            font-weight: 900;
+            font-size: .95rem;
+            letter-spacing: .06em;
+        }
+
+        /* ---------- Sections ---------- */
+        section {
+            padding: 5.5rem 0;
+        }
+
+        h2 {
+            font-family: var(--display);
+            font-weight: 900;
+            font-size: clamp(2rem, 4.2vw, 3.2rem);
+            line-height: 1;
+            letter-spacing: -.02em;
+            text-transform: uppercase;
+            margin: 0 0 .9rem;
+        }
+
+        .section-lede {
+            color: var(--soft);
+            max-width: 62ch;
+            margin: 0 0 2.75rem;
+        }
+
+        .kicker {
+            display: inline-block;
+            font-size: .78rem;
+            font-weight: 700;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--amber);
+            margin-bottom: .6rem;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .center .section-lede {
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ---------- Signal lab (signature) ---------- */
+        .signal-lab {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 3rem;
+            align-items: center;
+            padding: 3rem;
+            border-radius: 32px;
+            background: var(--bg-2);
+            border: 1px solid var(--line);
+        }
+
+        .post {
+            position: relative;
+            width: 120px;
+            margin: 0 auto;
+        }
+
+        .head {
+            width: 120px;
+            padding: 14px 0;
+            border-radius: 60px;
+            background: #0a0a0a;
+            border: 4px solid #2a2a2a;
+            display: grid;
+            gap: 12px;
+            justify-items: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, .5);
+        }
+
+        .lamp {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: #1b1b1b;
+            box-shadow: inset 0 4px 10px rgba(0, 0, 0, .7);
+            transition: background .25s, box-shadow .25s;
+        }
+
+        .lamp.y.on {
+            background: #ffcc1a;
+            box-shadow: 0 0 26px 6px rgba(255, 204, 26, .7);
+        }
+
+        .lamp.g.on {
+            background: #2bff7a;
+            box-shadow: 0 0 26px 6px rgba(43, 255, 122, .6);
+        }
+
+        .lamp.r.on {
+            background: #ff3030;
+            box-shadow: 0 0 26px 6px rgba(255, 48, 48, .7);
+        }
+
+        .pole {
+            width: 14px;
+            height: 120px;
+            margin: 0 auto;
+            background: linear-gradient(90deg, #555, #999, #555);
+        }
+
+        .aspects {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .5rem;
+            margin: 1.5rem 0;
+        }
+
+        .aspects button {
+            font: inherit;
+            font-weight: 700;
+            font-size: .9rem;
+            padding: .6rem 1rem;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: var(--bg);
+            color: var(--soft);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+        }
+
+        .aspects button i {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .aspects button[aria-pressed="true"] {
+            border-color: var(--amber);
+            color: var(--text);
+            background: var(--bg-3);
+        }
+
+        .meaning {
+            padding: 1.25rem 1.4rem;
+            border-radius: 18px;
+            background: var(--bg);
+            border: 1px solid var(--line);
+        }
+
+        .meaning h3 {
+            margin: 0 0 .3rem;
+            font-family: var(--display);
+            font-size: 1.4rem;
+            text-transform: uppercase;
+        }
+
+        .meaning p {
+            margin: 0 0 1rem;
+            color: var(--soft);
+        }
+
+        .speedbar {
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: .75rem;
+            align-items: center;
+            font-size: .85rem;
+            color: var(--mute);
+        }
+
+        .track {
+            height: 12px;
+            border-radius: 6px;
+            background: var(--bg-3);
+            overflow: hidden;
+        }
+
+        .track i {
+            display: block;
+            height: 100%;
+            width: 0;
+            border-radius: 6px;
+            transition: width .6s ease, background .3s;
+        }
+
+        .speedbar b {
+            font-family: var(--display);
+            font-size: 1.1rem;
+            color: var(--text);
+            min-width: 6ch;
+            text-align: right;
+        }
+
+        .auto-note {
+            margin: .9rem 0 0;
+            font-size: .82rem;
+            color: var(--mute);
+        }
+
+        /* Journey timeline */
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: .75rem;
+            counter-reset: step;
+        }
+
+        .tl {
+            position: relative;
+            padding: 1.25rem 1rem;
+            border-radius: 18px;
+            background: var(--bg-2);
+            border: 1px solid var(--line);
+        }
+
+        .tl::before {
+            counter-increment: step;
+            content: counter(step, decimal-leading-zero);
+            display: block;
+            font-family: var(--display);
+            font-weight: 900;
+            font-size: 1.6rem;
+            color: var(--amber);
+            line-height: 1;
+            margin-bottom: .5rem;
+        }
+
+        .tl h3 {
+            margin: 0 0 .25rem;
+            font-size: .98rem;
+        }
+
+        .tl p {
+            margin: 0;
+            font-size: .85rem;
+            color: var(--mute);
+        }
+
+        /* Split */
+        .split {
+            display: grid;
+            grid-template-columns: 1fr 1.25fr;
+            gap: 3.5rem;
+            align-items: center;
+            padding: 2.5rem 0;
+        }
+
+        .split.flip .split-text {
+            order: 2;
+        }
+
+        .split ul {
+            margin: 0;
+            padding-left: 1.1rem;
+            color: var(--soft);
+        }
+
+        .split li {
+            margin-bottom: .4rem;
+        }
+
+        .stack {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .stack .screen:nth-child(2) {
+            width: 82%;
+            margin-left: auto;
+            margin-top: -3rem;
+        }
+
+        /* Feature grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+        }
+
+        .card {
+            padding: 1.4rem;
+            border-radius: 18px;
+            background: var(--bg-2);
+            border: 1px solid var(--line);
+        }
+
+        .card .ic {
+            font-size: 1.5rem;
+            margin-bottom: .6rem;
+        }
+
+        .card h3 {
+            margin: 0 0 .3rem;
+            font-size: 1.02rem;
+        }
+
+        .card p {
+            margin: 0;
+            color: var(--mute);
+            font-size: .9rem;
+        }
+
+        /* Trailer */
+        .trailer {
+            position: relative;
+            display: block;
+            width: 100%;
+            max-width: 980px;
+            margin: 0 auto;
+            aspect-ratio: 16 / 9;
+            border-radius: 22px;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            padding: 0;
+            cursor: pointer;
+            background: #000;
+        }
+
+        .trailer img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .4s ease;
+        }
+
+        .trailer:hover img {
+            transform: scale(1.03);
+        }
+
+        .trailer .play {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            background: linear-gradient(to top, rgba(11, 15, 12, .6), rgba(11, 15, 12, .1));
+        }
+
+        .trailer .play span {
+            width: 86px;
+            height: 86px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: var(--amber);
+            transition: transform .2s;
+        }
+
+        .trailer:hover .play span {
+            transform: scale(1.08);
+        }
+
+        .trailer .play svg {
+            width: 30px;
+            height: 30px;
+            margin-left: 5px;
+            color: #1b1100;
+        }
+
+        .trailer iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* Gallery */
+        .gallery-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .gal-btns {
+            display: flex;
+            gap: .5rem;
+            margin-bottom: 2.75rem;
+        }
+
+        .gal-btns button {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid var(--line);
+            background: var(--bg-2);
+            color: var(--text);
+            font-size: 1.1rem;
+            cursor: pointer;
+        }
+
+        .gal-btns button:hover {
+            border-color: var(--amber);
+        }
+
+        .gallery {
+            display: flex;
+            gap: 1.25rem;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            padding: .5rem 5vw 1.5rem;
+            margin: 0 calc(50% - 50vw);
+            scrollbar-width: none;
+        }
+
+        .gallery::-webkit-scrollbar {
+            display: none;
+        }
+
+        .gallery figure {
+            flex: 0 0 min(560px, 82vw);
+            margin: 0;
+            scroll-snap-align: center;
+        }
+
+        .gallery figcaption {
+            text-align: center;
+            font-size: .9rem;
+            color: var(--mute);
+            margin-top: .75rem;
+        }
+
+        /* FAQ */
+        .faq {
+            max-width: 800px;
+        }
+
+        details {
+            border-bottom: 1px solid var(--line);
+            padding: 1.1rem 0;
+        }
+
+        summary {
+            cursor: pointer;
+            font-weight: 600;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::after {
+            content: "+";
+            color: var(--amber);
+            font-size: 1.3rem;
+            line-height: 1;
+        }
+
+        details[open] summary::after {
+            content: "–";
+        }
+
+        details p {
+            margin: .75rem 0 0;
+            color: var(--soft);
+        }
+
+        /* CTA */
+        .cta {
+            text-align: center;
+            padding: 4rem 2rem;
+            border-radius: 28px;
+            border: 1px solid #3a3420;
+            background:
+                radial-gradient(70% 120% at 50% 0%, rgba(245, 165, 36, .2), transparent 65%),
+                var(--bg-2);
+        }
+
+        .cta img {
+            width: 80px;
+            height: 80px;
+            border-radius: 20px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .cta p {
+            color: var(--soft);
+            max-width: 48ch;
+            margin: 0 auto 2rem;
+        }
+
+        .note {
+            margin: 2rem auto 0;
+            max-width: 80ch;
+            font-size: .85rem;
+            color: var(--mute);
+            text-align: center;
+        }
+
+        .note a {
+            color: var(--soft);
+        }
+
+        /* Footer */
+        footer {
+            border-top: 1px solid var(--line);
+            padding: 2.5rem 0 3rem;
+            font-size: .88rem;
+            color: var(--mute);
+        }
+
+        footer .wrap {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        footer nav {
+            display: flex;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+
+        footer a {
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: var(--text);
+        }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 1000px) {
+            .timeline {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 960px) {
+
+            .hero-top,
+            .split,
+            .signal-lab {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .split.flip .split-text {
+                order: 0;
+            }
+
+            .signal-lab {
+                padding: 2rem 1.5rem;
+            }
+
+            .actions {
+                flex-direction: row;
+                flex-wrap: wrap;
+                min-width: 0;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .tabs a:not([aria-current="page"]) {
+                display: none;
+            }
+
+            .hero {
+                padding: 3rem 0 2.5rem;
+            }
+
+            section {
+                padding: 4rem 0;
+            }
+
+            .timeline,
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stack .screen:nth-child(2) {
+                width: 100%;
+                margin-top: 0;
+            }
+
+            .board {
+                min-width: 120px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            * {
+                transition: none !important;
+            }
+        }
+    
+        .jobs { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.5rem 0; }
+        .jobs button { font: inherit; font-weight: 700; font-size: .88rem; padding: .55rem .95rem; border-radius: 999px;
+            border: 1px solid var(--line); background: var(--bg); color: var(--soft); cursor: pointer; }
+        .jobs button[aria-pressed="true"] { border-color: var(--amber); color: #1b1100; background: var(--amber); }
+        .job-ic { font-size: 3.2rem; text-align: center; line-height: 1; }
+        .job-big { width: 180px; height: 180px; margin: 0 auto; border-radius: 40px; display: grid; place-items: center;
+            background: radial-gradient(circle at 35% 30%, #3a2a08, #141a14 70%); border: 2px solid var(--amber);
+            box-shadow: 0 0 60px rgba(245, 165, 36, .25); font-size: 5rem; transition: transform .3s; }
+        .meaning .mach { font-size: .9rem; color: var(--mute); margin: 0; }
+        .meaning .mach b { color: var(--amber-2); }
+        .screen img { aspect-ratio: 16 / 9; }
+        .jobboard { grid-template-columns: 340px 1fr; gap: 3rem; }
+        .stage { position: relative; height: 220px; border-radius: 22px; overflow: hidden; border: 1px solid var(--line);
+            background: linear-gradient(180deg, #1a2a3c 0%, #3d3a4a 45%, #c56a33 78%, #f2a541 100%); }
+        .stage-sky { position: absolute; left: 50%; top: 58%; width: 200px; height: 200px; transform: translate(-50%, -50%);
+            border-radius: 50%; background: radial-gradient(circle, rgba(255, 214, 120, .55), transparent 65%); }
+        .stage-track { position: absolute; left: 0; right: 0; bottom: 0; height: 34px;
+            background: repeating-linear-gradient(90deg, #6b4a2e 0 14px, transparent 14px 34px) 0 12px / auto 10px no-repeat,
+                linear-gradient(180deg, #c9d0d6 0 4px, #4a4540 4px 100%); }
+        .stage img { position: absolute; left: 50%; bottom: 26px; height: auto; width: 88%;
+            object-fit: contain; transform: translateX(-50%); filter: drop-shadow(0 10px 12px rgba(0, 0, 0, .45)); }
+        .stage img.out { transition: transform .35s ease-in, opacity .35s; transform: translateX(60%); opacity: 0; }
+        .stage img.in { animation: roll .7s cubic-bezier(.2, .8, .2, 1); }
+        @keyframes roll { from { transform: translateX(-160%); } to { transform: translateX(-50%); } }
+        .fleet { display: flex; gap: 2rem; overflow: hidden; padding: 1rem 0; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+        .fleet-row { display: flex; gap: 2.5rem; flex: none; animation: fleet 60s linear infinite; }
+        .fleet-row img { height: 110px; width: auto; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .5)); }
+        @keyframes fleet { to { transform: translateX(-100%); } }
+        @media (max-width: 960px) { .jobboard { grid-template-columns: 1fr; } .stage { max-width: 420px; width: 100%; margin: 0 auto; } }
+        @media (max-width: 640px) { .stage { height: 180px; } .fleet-row img { height: 80px; } }
+        @media (prefers-reduced-motion: reduce) { .fleet-row { animation: none; } }
+    </style>
+</head>
+
+<body>
+    <header class="nav">
+        <div class="wrap">
+            <a href="../../../devduos.html" class="studio">
+                <img src="../../../assets/devduo_logo.png" alt="" width="30" height="30">
+                DevDuo Software
+            </a>
+            <nav class="tabs" aria-label="Game pages">
+                <a href="railmaintenanceindia_info.html" aria-current="page">Game info</a>
+                <a href="railmaintenanceindia_privacypolicy.html">Privacy</a>
+                <a href="railmaintenanceindia_termsandconditions.html">Terms</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <div class="hero">
+            <div class="wrap">
+                <div class="hero-top">
+                    <div>
+                        <div class="app-id">
+                            <img src="screens/icon.png" alt="Rail Maintenance India game icon" width="64" height="64">
+                            <div>
+                                <strong>Rail Maintenance India</strong>
+                                <span>Track machine game by DevDuo Software</span>
+                            </div>
+                        </div>
+                        <h1>Fix the line. <span>Keep it running.</span></h1>
+                        <p class="lede">Take heavy track machines out of your depot, follow the signals to the work site,
+                            stop at the flagman and do the real job: tamping, sleeper renewal, ballast cleaning, rail
+                            grinding, overhead wire repair, landslides and derailment rescue. Then bring your machine
+                            safely home.</p>
+                    </div>
+                    <div class="actions">
+                        <a href="https://play.google.com/store/apps/dev?id=4747892129266629665" target="_blank" rel="noopener" class="btn btn-amber">Play on Google Play</a>
+                        <a href="#trailer" class="btn btn-line">Watch the trailer</a>
+                    </div>
+                </div>
+
+                <div class="screen">
+                    <video src="screens/hero-loop.mp4" poster="screens/02-sleeper-renewal.jpg" autoplay muted loop playsinline
+                        preload="metadata" id="heroLoop" aria-label="A track renewal machine at work in the city"></video>
+                </div>
+
+                <div class="boards" aria-label="Sample work boards">
+                    <div class="board"><span class="hi">कार्य स्थल</span><span class="en">WORK SITE</span></div>
+                    <div class="board"><span class="hi">रुको</span><span class="en">STOP</span></div>
+                    <div class="board"><span class="hi">धीरे चलें</span><span class="en">GO SLOW</span></div>
+                    <div class="board"><span class="hi">डिपो</span><span class="en">DEPOT</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Job board (signature) -->
+        <section id="jobs" style="padding-top:2rem">
+            <div class="wrap">
+                <div class="signal-lab jobboard">
+                    <div class="stage" aria-hidden="true">
+                        <div class="stage-sky"></div>
+                        <img id="jobMachine" src="screens/machines/track_renewal_train.webp" alt="">
+                        <div class="stage-track"></div>
+                    </div>
+                    <div>
+                        <span class="kicker">The job board</span>
+                        <h2>11 kinds of work. Every one different.</h2>
+                        <div class="jobs" id="jobBtns" role="group" aria-label="Work orders"></div>
+                        <div class="meaning" aria-live="polite">
+                            <h3 id="jTitle"></h3>
+                            <p id="jText"></p>
+                            <p class="mach">Machine: <b id="jMach"></b></p>
+                        </div>
+                        <p class="auto-note">Tap a job, or watch the board change by itself.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Fleet -->
+        <section style="padding-top:1rem">
+            <div class="wrap">
+                <span class="kicker">Your depot</span>
+                <h2>15 track machines</h2>
+                <p class="section-lede">Tampers, regulators, ballast cleaners, grinders, welders, cranes, tower wagons, inspection cars and more.</p>
+                <div class="fleet" aria-hidden="true">
+                    <div class="fleet-row"><img src="screens/machines/ballast_regulator.webp" alt="" loading="lazy"><img src="screens/machines/tamping_machine.webp" alt="" loading="lazy"><img src="screens/machines/ballast_cleaner.webp" alt="" loading="lazy"><img src="screens/machines/track_renewal_train.webp" alt="" loading="lazy"><img src="screens/machines/sleeper_wagon.webp" alt="" loading="lazy"><img src="screens/machines/rail_grinder.webp" alt="" loading="lazy"><img src="screens/machines/rail_welding_machine.webp" alt="" loading="lazy"><img src="screens/machines/ohe_tower_wagon.webp" alt="" loading="lazy"><img src="screens/machines/utility_crane_car.webp" alt="" loading="lazy"><img src="screens/machines/breakdown_crane.webp" alt="" loading="lazy"><img src="screens/machines/track_recording_car.webp" alt="" loading="lazy"><img src="screens/machines/inspection_railcar.webp" alt="" loading="lazy"><img src="screens/machines/inspection_trolley.webp" alt="" loading="lazy"><img src="screens/machines/motor_trolley.webp" alt="" loading="lazy"></div>
+                    <div class="fleet-row"><img src="screens/machines/ballast_regulator.webp" alt="" loading="lazy"><img src="screens/machines/tamping_machine.webp" alt="" loading="lazy"><img src="screens/machines/ballast_cleaner.webp" alt="" loading="lazy"><img src="screens/machines/track_renewal_train.webp" alt="" loading="lazy"><img src="screens/machines/sleeper_wagon.webp" alt="" loading="lazy"><img src="screens/machines/rail_grinder.webp" alt="" loading="lazy"><img src="screens/machines/rail_welding_machine.webp" alt="" loading="lazy"><img src="screens/machines/ohe_tower_wagon.webp" alt="" loading="lazy"><img src="screens/machines/utility_crane_car.webp" alt="" loading="lazy"><img src="screens/machines/breakdown_crane.webp" alt="" loading="lazy"><img src="screens/machines/track_recording_car.webp" alt="" loading="lazy"><img src="screens/machines/inspection_railcar.webp" alt="" loading="lazy"><img src="screens/machines/inspection_trolley.webp" alt="" loading="lazy"><img src="screens/machines/motor_trolley.webp" alt="" loading="lazy"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Shift timeline -->
+        <section style="padding-top:1rem">
+            <div class="wrap">
+                <span class="kicker">Every shift</span>
+                <h2>From the depot and back</h2>
+                <p class="section-lede">Each work order follows the same sequence a real track gang works through.</p>
+                <div class="timeline">
+                    <div class="tl">
+                        <h3>Pick a job</h3>
+                        <p>Reveal the next job on your Work Path.</p>
+                    </div>
+                    <div class="tl">
+                        <h3>Roll out</h3>
+                        <p>Leave the depot when the starter signal clears.</p>
+                    </div>
+                    <div class="tl">
+                        <h3>Drive the line</h3>
+                        <p>Obey signals, limits and crossing trains.</p>
+                    </div>
+                    <div class="tl">
+                        <h3>Stop at the flagman</h3>
+                        <p>The site in-charge gives you the line.</p>
+                    </div>
+                    <div class="tl">
+                        <h3>Do the work</h3>
+                        <p>Hold the right speed and finish every step.</p>
+                    </div>
+                    <div class="tl">
+                        <h3>Back to depot</h3>
+                        <p>Run round if needed and stop at the STOP board.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section style="padding-top:1rem">
+            <div class="wrap">
+                <div class="split">
+                    <div class="split-text">
+                        <span class="kicker">Endless Work Path</span>
+                        <h2>The work never ends</h2>
+                        <ul>
+                            <li>A winding track of mystery jobs, revealed only when you start them</li>
+                            <li>Every 10 jobs opens a new division</li>
+                            <li>Or open Manual Tasks and pick any work order you like</li>
+                            <li>Each kind of job levels up as you play it again</li>
+                        </ul>
+                    </div>
+                    <div class="stack">
+                        <div class="screen"><img src="screens/p08-work-path.jpg" alt="The endless Work Path" loading="lazy"></div>
+                        <div class="screen"><img src="screens/p05-kinds-of-work.jpg" alt="11 kinds of work" loading="lazy"></div>
+                    </div>
+                </div>
+
+                <div class="split flip">
+                    <div class="split-text">
+                        <span class="kicker">Real machines</span>
+                        <h2>15 track machines</h2>
+                        <ul>
+                            <li>Tampers, ballast cleaners and regulators</li>
+                            <li>Rail grinders and rail welding machines</li>
+                            <li>Breakdown cranes, utility cranes and OHE tower wagons</li>
+                            <li>Track renewal trains, sleeper wagons and the track recording car</li>
+                        </ul>
+                    </div>
+                    <div class="stack">
+                        <div class="screen"><img src="screens/p04-track-machines.jpg" alt="15+ track machines in your depot" loading="lazy"></div>
+                        <div class="screen"><img src="screens/p01-derailment-rescue.jpg" alt="Derailment rescue with the breakdown crane" loading="lazy"></div>
+                    </div>
+                </div>
+
+                <div class="split">
+                    <div class="split-text">
+                        <span class="kicker">A living railway</span>
+                        <h2>Trains don't stop for you</h2>
+                        <ul>
+                            <li>Single, double, triple and quadruple lines</li>
+                            <li>Wait at red while a crossing train comes through first</li>
+                            <li>Run round your wagons at the station loop</li>
+                            <li>Pass a red signal and the job fails, just like the real rule</li>
+                        </ul>
+                    </div>
+                    <div class="stack">
+                        <div class="screen"><img src="screens/p06-easy-controls.jpg" alt="Easy controls, real signals" loading="lazy"></div>
+                        <div class="screen"><img src="screens/p07-living-railway.jpg" alt="Day, night, rain and fog" loading="lazy"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature grid -->
+        <section style="padding-top:1rem">
+            <div class="wrap">
+                <span class="kicker">On the line</span>
+                <h2>Everything a track gang needs</h2>
+                <p class="section-lede">Real procedures, made fun to play.</p>
+                <div class="grid">
+                    <div class="card">
+                        <div class="ic" aria-hidden="true">🚦</div>
+                        <h3>Signals</h3>
+                        <p>Starters, home and auto signals, and crossing trains on single lines.</p>
+                    </div>
+                    <div class="card">
+                        <div class="ic" aria-hidden="true">🚩</div>
+                        <h3>Flagmen</h3>
+                        <p>Stop at the board and the site in-charge opens the line.</p>
+                    </div>
+                    <div class="card">
+                        <div class="ic" aria-hidden="true">🔁</div>
+                        <h3>Run round</h3>
+                        <p>Uncouple at the station, run round the wagons and couple up again.</p>
+                    </div>
+                    <div class="card">
+                        <div class="ic" aria-hidden="true">🎛️</div>
+                        <h3>Cab controls</h3>
+                        <p>Speedometer, set speed, horn, headlight and emergency brake.</p>
+                    </div>
+                    <div class="card">
+                        <div class="ic" aria-hidden="true">🌄</div>
+                        <h3>Many landscapes</h3>
+                        <p>Villages, cities, ghats, forests, deserts, coasts and tea gardens.</p>
+                    </div>
+                    <div class="card">
+                        <div class="ic" aria-hidden="true">⛈️</div>
+                        <h3>Day, night and weather</h3>
+                        <p>Sun, clouds, rain and fog roll in while you work.</p>
+                    </div>
+                    <div class="card">
+                        <div class="ic" aria-hidden="true">🏠</div>
+                        <h3>Your own depot</h3>
+                        <p>Name your depot and send your machines out from it.</p>
+                    </div>
+                    <div class="card">
+                        <div class="ic" aria-hidden="true">🔊</div>
+                        <h3>Immersive sound</h3>
+                        <p>Engines, track sounds, work sounds and music that follow the action.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Night and worlds -->
+        <section style="padding-top:1rem">
+            <div class="wrap">
+                <span class="kicker">One railway, many worlds</span>
+                <h2>Work in every kind of place</h2>
+                <p class="section-lede">From city storms to overhead wires out in the villages.</p>
+                <div class="stack" style="grid-template-columns:1fr 1fr;display:grid;gap:1rem">
+                    <div class="screen"><img src="screens/p02-renew-and-wash.jpg" alt="Sleeper renewal and coach washing" loading="lazy"></div>
+                    <div class="screen" style="width:100%;margin:0"><img src="screens/p03-overhead-wire.jpg" alt="Overhead wire repair" loading="lazy"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trailer -->
+        <section id="trailer" style="padding-top:1rem">
+            <div class="wrap center">
+                <h2>Watch the trailer</h2>
+                <p class="section-lede">Two minutes on the line.</p>
+                <button type="button" class="trailer" id="trailerBtn" aria-label="Play the Rail Maintenance India trailer">
+                    <img src="https://i.ytimg.com/vi/_DJ9lfyJfJI/hqdefault.jpg" alt="" loading="lazy">
+                    <span class="play"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M8 5v14l11-7z" />
+                            </svg></span></span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Gallery -->
+        <section style="padding-top:1rem">
+            <div class="wrap">
+                <div class="gallery-head">
+                    <div>
+                        <h2>Screenshots</h2>
+                        <p class="section-lede" style="margin-bottom:2.75rem">Real screens from the game.</p>
+                    </div>
+                    <div class="gal-btns">
+                        <button type="button" id="galPrev" aria-label="Previous screenshots">‹</button>
+                        <button type="button" id="galNext" aria-label="Next screenshots">›</button>
+                    </div>
+                </div>
+                <div class="gallery" id="gallery">
+                    <figure>
+                        <div class="screen"><img src="screens/p01-derailment-rescue.jpg" alt="Derailment rescue" loading="lazy"></div>
+                        <figcaption>Derailment rescue</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="screen"><img src="screens/p02-renew-and-wash.jpg" alt="Sleeper renewal and coach washing" loading="lazy"></div>
+                        <figcaption>Sleeper renewal and coach washing</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="screen"><img src="screens/p03-overhead-wire.jpg" alt="Overhead wire repair" loading="lazy"></div>
+                        <figcaption>Overhead wire repair</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="screen"><img src="screens/p04-track-machines.jpg" alt="15+ track machines" loading="lazy"></div>
+                        <figcaption>15+ track machines</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="screen"><img src="screens/p05-kinds-of-work.jpg" alt="11 kinds of work" loading="lazy"></div>
+                        <figcaption>11 kinds of work</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="screen"><img src="screens/p06-easy-controls.jpg" alt="Easy controls" loading="lazy"></div>
+                        <figcaption>Easy controls</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="screen"><img src="screens/p07-living-railway.jpg" alt="Day, night, rain and fog" loading="lazy"></div>
+                        <figcaption>Day, night, rain and fog</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="screen"><img src="screens/p08-work-path.jpg" alt="The endless Work Path" loading="lazy"></div>
+                        <figcaption>The endless Work Path</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section style="padding-top:1rem">
+            <div class="wrap">
+                <h2>Questions</h2>
+                <div class="faq">
+                    <details>
+                        <summary>Do I need an account?</summary>
+                        <p>No. There is no sign-up. Your depot, progress and settings are saved on your device.</p>
+                    </details>
+                    <details>
+                        <summary>What happens if I pass a red signal?</summary>
+                        <p>The job fails, just like the real rule. You can restart the work order or continue from the last checkpoint.</p>
+                    </details>
+                    <details>
+                        <summary>Does the Work Path ever end?</summary>
+                        <p>No. New jobs keep coming. Each one is chosen when you start it, and every 10 jobs open a new division.</p>
+                    </details>
+                    <details>
+                        <summary>Are ads required?</summary>
+                        <p>The game shows some ads between jobs. Rewarded ads are optional: watch one to unlock a Manual Task for one play or to continue from a checkpoint. Premium is a one-time lifetime purchase that removes ads and unlocks every Manual Task without watching ads.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section style="padding-top:1rem">
+            <div class="wrap">
+                <div class="cta">
+                    <img src="screens/icon.png" alt="" width="80" height="80">
+                    <h2>The line is yours</h2>
+                    <p>The depot is open and the first job is waiting. Take your machine out and keep the trains running.</p>
+                    <a href="https://play.google.com/store/apps/dev?id=4747892129266629665" target="_blank" rel="noopener" class="btn btn-amber">Play on Google Play</a>
+                </div>
+                <p class="note">Rail Maintenance India is an entertainment game. Signals, track work and operations are simplified for
+                    gameplay. Read our <a href="railmaintenanceindia_termsandconditions.html">terms and conditions</a>.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <span>© <span id="year">2026</span> DevDuo Software, a Trishul Group company.</span>
+            <nav aria-label="Footer">
+                <a href="railmaintenanceindia_privacypolicy.html">Privacy policy</a>
+                <a href="railmaintenanceindia_termsandconditions.html">Terms and conditions</a>
+                <a href="mailto:support.devduos@thetrishulgroup.com">Support</a>
+                <a href="../../../devduos.html">More games</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce) document.getElementById('heroLoop').pause();
+
+        // ---- Job board ----
+        const JOBS = [{"i": "🛤️", "t": "Track laying", "d": "Lay brand-new track. Switch LAY on and hold your speed inside the green band, then inspect it and run the recording car over it.", "m": "Track renewal train", "f": "track_renewal_train"}, {"i": "🪵", "t": "Sleeper renewal", "d": "Old sleepers out, new ones in, all in one pass with the sleeper wagons coupled behind.", "m": "Track renewal train + sleeper wagons", "f": "track_renewal_train_b"}, {"i": "🪨", "t": "Ballast cleaning", "d": "Creep along while the digging chain cleans the muddy stones, then shape and tamp the track.", "m": "Ballast cleaner, regulator, tamper", "f": "ballast_cleaner"}, {"i": "🔧", "t": "Rail fracture repair", "d": "Find the weak joints, weld them and grind them smooth.", "m": "Rail welding machine", "f": "rail_welding_machine"}, {"i": "⚙️", "t": "Rail grinding", "d": "Grind worn, noisy rails smooth. Keep the grinder between 4 and 10 km/h.", "m": "Rail grinder", "f": "rail_grinder"}, {"i": "⚡", "t": "Overhead wire repair", "d": "Take a power block, stop under the red tag, raise the platform and fix the wire.", "m": "OHE tower wagon", "f": "ohe_tower_wagon"}, {"i": "🏗️", "t": "Derailment rescue", "d": "Send in the breakdown crane, lift the derailed vehicle back on the rails and haul the train home.", "m": "Breakdown crane", "f": "breakdown_crane"}, {"i": "🌙", "t": "Night track patrol", "d": "Patrol the line in the dark and spot every fault in your headlight.", "m": "Inspection trolley", "f": "inspection_trolley"}, {"i": "📈", "t": "Track recording run", "d": "Run the recording car at a steady speed and measure the whole line.", "m": "Track recording car", "f": "track_recording_car"}, {"i": "⛰️", "t": "Landslide clearing", "d": "Stop with the hook over each fallen boulder and lift it clear of the line.", "m": "Utility crane car", "f": "utility_crane_car"}, {"i": "🚿", "t": "Coach washing", "d": "Push a dirty train slowly through the washing plant.", "m": "Diesel loco + coaches", "f": "inspection_railcar"}];
+        const box = document.getElementById("jobBtns");
+        let cur = 0, touched = false;
+        JOBS.forEach((j, k) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = j.t;
+            b.onclick = () => { touched = true; show(k); };
+            box.appendChild(b);
+        });
+        function show(k) {
+            cur = k;
+            const j = JOBS[k];
+            box.querySelectorAll('button').forEach((b, n) => b.setAttribute('aria-pressed', n === k));
+            const m = document.getElementById('jobMachine');
+            if (reduce) { m.src = 'screens/machines/' + j.f + '.webp'; }
+            else {
+                m.classList.remove('in'); m.classList.add('out');
+                setTimeout(() => {
+                    m.src = 'screens/machines/' + j.f + '.webp';
+                    m.classList.remove('out'); void m.offsetWidth; m.classList.add('in');
+                }, 350);
+            }
+            document.getElementById('jTitle').textContent = j.t;
+            document.getElementById('jText').textContent = j.d;
+            document.getElementById('jMach').textContent = j.m;
+        }
+        show(0);
+        if (!reduce) setInterval(() => { if (!touched) show((cur + 1) % JOBS.length); }, 3200);
+
+        // YouTube trailer loads only when tapped
+        const trailerBtn = document.getElementById('trailerBtn');
+        trailerBtn.addEventListener('click', () => {
+            const f = document.createElement('iframe');
+            f.src = 'https://www.youtube-nocookie.com/embed/_DJ9lfyJfJI?autoplay=1&rel=0&modestbranding=1';
+            f.title = 'Rail Maintenance India trailer';
+            f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+            f.allowFullscreen = true;
+            trailerBtn.innerHTML = '';
+            trailerBtn.appendChild(f);
+            trailerBtn.style.cursor = 'default';
+        }, { once: true });
+
+        // Gallery buttons
+        const gal = document.getElementById('gallery');
+        const stepW = () => (gal.querySelector('figure')?.offsetWidth || 560) + 20;
+        document.getElementById('galPrev').onclick = () => gal.scrollBy({ left: -stepW(), behavior: 'smooth' });
+        document.getElementById('galNext').onclick = () => gal.scrollBy({ left: stepW(), behavior: 'smooth' });
+    </script>
+</body>
+
+</html>
