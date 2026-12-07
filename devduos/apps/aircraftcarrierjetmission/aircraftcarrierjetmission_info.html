@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Aircraft Carrier: Jet Mission | Naval Air Combat Game by DevDuo Software</title>
+    <meta name="description"
+        content="Launch fighter jets and helicopters from your aircraft carrier, fly 14 strike missions with your wingmen, and land back on the deck. 14 jets, 5 helicopters and 10 carriers.">
+    <meta property="og:title" content="Aircraft Carrier: Jet Mission">
+    <meta property="og:description" content="Launch from the deck. Complete the strike. Land back on your carrier.">
+    <meta property="og:image" content="screens/p05-deck-launch.jpg">
+    <meta name="theme-color" content="#071c26">
+    <link rel="icon" href="screens/icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #061722;
+            --bg-2: #0b2230;
+            --bg-3: #10303f;
+            --line: #1d4255;
+            --text: #eef6fa;
+            --soft: #b9d3dd;
+            --mute: #7fa3b2;
+            --orange: #ff6a10;
+            --orange-2: #ffa448;
+            --sky: #5ad1ff;
+            --green: #5fe08a;
+            --red: #ff4a3d;
+            --display: "Saira Condensed", system-ui, sans-serif;
+            --sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+        body {
+            margin: 0; background: var(--bg); color: var(--text); font-family: var(--sans);
+            font-size: 1rem; line-height: 1.65; -webkit-font-smoothing: antialiased;
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+        }
+        a { color: inherit; }
+        img, video { max-width: 100%; display: block; }
+        :focus-visible { outline: 2px solid var(--orange-2); outline-offset: 3px; border-radius: 6px; }
+        .wrap { width: min(1180px, 90vw); margin: 0 auto; }
+
+        /* ---------- Nav ---------- */
+        .nav {
+            position: sticky; top: 0; z-index: 50; padding-top: env(safe-area-inset-top, 0px);
+            background: rgba(6, 23, 34, .85); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--line);
+        }
+        .nav .wrap { height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+        .studio { display: flex; align-items: center; gap: .6rem; text-decoration: none; font-weight: 600; font-size: .95rem; }
+        .studio img { width: 30px; height: 30px; border-radius: 8px; }
+        .tabs { display: flex; gap: .25rem; font-size: .9rem; }
+        .tabs a { text-decoration: none; color: var(--mute); padding: .45rem .85rem; border-radius: 999px; font-weight: 500; transition: color .2s; }
+        .tabs a:hover { color: var(--text); }
+        .tabs a[aria-current="page"] { background: linear-gradient(180deg, var(--orange-2), var(--orange)); color: #1b0b00; }
+
+        /* ---------- Hero ---------- */
+        .hero {
+            position: relative; padding: 4.5rem 0 3.5rem; overflow: hidden;
+            background:
+                radial-gradient(50% 60% at 85% 0%, rgba(255, 106, 16, .18), transparent 70%),
+                radial-gradient(45% 60% at 0% 100%, rgba(90, 209, 255, .12), transparent 70%),
+                linear-gradient(rgba(90, 209, 255, .04) 1px, transparent 1px) 0 0 / 44px 44px,
+                linear-gradient(90deg, rgba(90, 209, 255, .04) 1px, transparent 1px) 0 0 / 44px 44px;
+        }
+        .hero-top { display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: end; margin-bottom: 2.5rem; }
+        .app-id { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+        .app-id img { width: 64px; height: 64px; border-radius: 16px; box-shadow: 0 10px 30px rgba(90, 209, 255, .25); border: 1px solid rgba(255, 255, 255, .18); }
+        .app-id strong { display: block; }
+        .app-id span { color: var(--mute); font-size: .9rem; }
+        .kick-top { font-family: var(--display); font-weight: 700; letter-spacing: .32em; color: var(--orange-2); font-size: .9rem; margin: 0 0 .4rem; }
+        h1 {
+            font-family: var(--display); font-weight: 800; font-size: clamp(2.8rem, 6.8vw, 5.6rem);
+            line-height: .92; letter-spacing: -.01em; text-transform: uppercase; margin: 0 0 1rem;
+        }
+        h1 span {
+            background: linear-gradient(90deg, var(--orange), #ffe27a, var(--orange));
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+        .lede { font-size: 1.12rem; color: var(--soft); max-width: 58ch; margin: 0; }
+        .actions { display: flex; flex-direction: column; gap: .75rem; min-width: 230px; }
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .9rem 1.5rem;
+            border-radius: 12px; font-weight: 700; font-size: .97rem; text-decoration: none; transition: transform .2s, border-color .2s;
+        }
+        .btn-orange { background: linear-gradient(180deg, var(--orange-2), var(--orange)); color: #1b0b00; box-shadow: 0 5px 0 #a83f00, 0 14px 30px rgba(255, 106, 16, .3); }
+        .btn-orange:hover { transform: translateY(-2px); }
+        .btn-line { border: 1px solid var(--line); background: var(--bg-2); }
+        .btn-line:hover { border-color: var(--sky); }
+
+        .screen { border-radius: 22px; padding: 8px; background: #000; border: 1px solid #24566a; box-shadow: 0 40px 80px rgba(0, 0, 0, .55); }
+        .screen video, .screen img { width: 100%; aspect-ratio: 2400 / 1080; object-fit: cover; border-radius: 15px; background: var(--bg-2); }
+
+        .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: .75rem; margin-top: 1.5rem; }
+        .stat { text-align: center; padding: 1rem .5rem; border-radius: 16px; background: var(--bg-2); border: 1px solid var(--line); }
+        .stat b { display: block; font-family: var(--display); font-weight: 800; font-size: 2.4rem; line-height: 1; color: var(--orange-2); }
+        .stat span { font-size: .82rem; color: var(--mute); text-transform: uppercase; letter-spacing: .1em; font-weight: 600; }
+
+        /* ---------- Sections ---------- */
+        section { padding: 5.5rem 0; }
+        h2 {
+            font-family: var(--display); font-weight: 800; font-size: clamp(2.2rem, 4.6vw, 3.5rem);
+            line-height: .98; letter-spacing: -.005em; text-transform: uppercase; margin: 0 0 .9rem;
+        }
+        .section-lede { color: var(--soft); max-width: 62ch; margin: 0 0 2.75rem; }
+        .kicker { display: inline-block; font-size: .78rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--orange-2); margin-bottom: .6rem; }
+        .center { text-align: center; }
+        .center .section-lede { margin-left: auto; margin-right: auto; }
+
+        /* ---------- Mission board (signature) ---------- */
+        .board {
+            display: grid; grid-template-columns: 300px 1fr; gap: 3rem; align-items: center; padding: 3rem;
+            border-radius: 32px; background: var(--bg-2); border: 1px solid var(--line);
+        }
+        .radar {
+            position: relative; width: 260px; aspect-ratio: 1; margin: 0 auto; border-radius: 50%;
+            background:
+                radial-gradient(circle, transparent 0 24%, rgba(95, 224, 138, .25) 24.4% 25%, transparent 25.4% 49%, rgba(95, 224, 138, .25) 49.4% 50%, transparent 50.4% 74%, rgba(95, 224, 138, .25) 74.4% 75%, transparent 75.4%),
+                linear-gradient(transparent calc(50% - .5px), rgba(95, 224, 138, .25) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)),
+                linear-gradient(90deg, transparent calc(50% - .5px), rgba(95, 224, 138, .25) calc(50% - .5px) calc(50% + .5px), transparent calc(50% + .5px)),
+                radial-gradient(circle, #0b3324, #04140e 72%);
+            border: 3px solid #1f5a44; box-shadow: 0 0 60px rgba(95, 224, 138, .15), inset 0 0 40px rgba(0, 0, 0, .6); overflow: hidden;
+        }
+        .radar .sweep {
+            position: absolute; inset: 0; border-radius: 50%;
+            background: conic-gradient(from 0deg, rgba(95, 224, 138, .45), transparent 70deg);
+            animation: sweep 3.2s linear infinite;
+        }
+        @keyframes sweep { to { transform: rotate(360deg); } }
+        .radar .ship { position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; margin: -6px; border-radius: 3px; background: var(--sky); box-shadow: 0 0 12px var(--sky); }
+        .radar .tgt {
+            position: absolute; width: 20px; height: 20px; margin: -10px; transform: rotate(45deg);
+            border: 2.5px solid var(--red); box-shadow: 0 0 14px rgba(255, 74, 61, .8); transition: left .6s ease, top .6s ease;
+        }
+        .radar .lbl {
+            position: absolute; left: 0; right: 0; bottom: 18%; text-align: center; font-family: var(--display);
+            font-weight: 700; letter-spacing: .12em; color: var(--green); font-size: .85rem;
+        }
+        .chips { display: flex; flex-wrap: wrap; gap: .45rem; margin: 1.5rem 0; }
+        .chips button {
+            font: inherit; font-weight: 600; font-size: .84rem; padding: .5rem .9rem; border-radius: 999px;
+            border: 1px solid var(--line); background: var(--bg); color: var(--soft); cursor: pointer;
+        }
+        .chips button:hover { border-color: var(--sky); color: var(--text); }
+        .chips button[aria-pressed="true"] { border-color: var(--orange); color: #1b0b00; background: linear-gradient(180deg, var(--orange-2), var(--orange)); }
+        .brief { padding: 1.25rem 1.4rem; border-radius: 18px; background: var(--bg); border: 1px solid var(--line); }
+        .brief .tag {
+            display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+            padding: .15rem .6rem; border-radius: 6px; background: rgba(90, 209, 255, .14); color: var(--sky); margin-bottom: .5rem;
+        }
+        .brief h3 { margin: 0 0 .3rem; font-family: var(--display); font-weight: 800; font-size: 1.7rem; text-transform: uppercase; line-height: 1.05; }
+        .brief p { margin: 0; color: var(--soft); }
+        .auto-note { margin: .9rem 0 0; font-size: .82rem; color: var(--mute); }
+
+        /* Timeline */
+        .timeline { display: grid; grid-template-columns: repeat(6, 1fr); gap: .75rem; counter-reset: step; }
+        .tl { position: relative; padding: 1.25rem 1rem; border-radius: 18px; background: var(--bg-2); border: 1px solid var(--line); }
+        .tl::before {
+            counter-increment: step; content: counter(step, decimal-leading-zero); display: block;
+            font-family: var(--display); font-weight: 800; font-size: 1.8rem; color: var(--orange-2); line-height: 1; margin-bottom: .5rem;
+        }
+        .tl h3 { margin: 0 0 .25rem; font-size: .98rem; }
+        .tl p { margin: 0; font-size: .85rem; color: var(--mute); }
+
+        /* Split */
+        .split { display: grid; grid-template-columns: 1fr 1.25fr; gap: 3.5rem; align-items: center; padding: 2.5rem 0; }
+        .split.flip .split-text { order: 2; }
+        .split ul { margin: 0; padding-left: 1.1rem; color: var(--soft); }
+        .split li { margin-bottom: .4rem; }
+        .stack { display: grid; gap: 1rem; }
+        .stack .screen:nth-child(2) { width: 82%; margin-left: auto; margin-top: -3rem; }
+
+        /* Feature grid */
+        .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+        .card { padding: 1.4rem; border-radius: 18px; background: var(--bg-2); border: 1px solid var(--line); }
+        .card .ic { font-size: 1.5rem; margin-bottom: .6rem; }
+        .card h3 { margin: 0 0 .3rem; font-size: 1.02rem; }
+        .card p { margin: 0; color: var(--mute); font-size: .9rem; }
+
+        /* Trailer */
+        .trailer {
+            position: relative; display: block; width: 100%; max-width: 980px; margin: 0 auto; aspect-ratio: 16 / 9;
+            border-radius: 22px; overflow: hidden; border: 1px solid var(--line); padding: 0; cursor: pointer; background: #000;
+        }
+        .trailer img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
+        .trailer:hover img { transform: scale(1.03); }
+        .trailer .play { position: absolute; inset: 0; display: grid; place-items: center; background: linear-gradient(to top, rgba(6, 23, 34, .6), rgba(6, 23, 34, .1)); }
+        .trailer .play span {
+            width: 86px; height: 86px; border-radius: 50%; display: grid; place-items: center;
+            background: linear-gradient(180deg, var(--orange-2), var(--orange)); transition: transform .2s;
+        }
+        .trailer:hover .play span { transform: scale(1.08); }
+        .trailer .play svg { width: 30px; height: 30px; margin-left: 5px; color: #1b0b00; }
+        .trailer iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+        /* Gallery */
+        .gallery-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; }
+        .gal-btns { display: flex; gap: .5rem; margin-bottom: 2.75rem; }
+        .gal-btns button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg-2); color: var(--text); font-size: 1.1rem; cursor: pointer; }
+        .gal-btns button:hover { border-color: var(--orange-2); }
+        .gallery {
+            display: flex; gap: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory;
+            padding: .5rem 5vw 1.5rem; margin: 0 calc(50% - 50vw); scrollbar-width: none;
+        }
+        .gallery::-webkit-scrollbar { display: none; }
+        .gallery figure { flex: 0 0 min(560px, 82vw); margin: 0; scroll-snap-align: center; }
+        .gallery figcaption { text-align: center; font-size: .9rem; color: var(--mute); margin-top: .75rem; }
+
+        /* FAQ */
+        .faq { max-width: 800px; }
+        details { border-bottom: 1px solid var(--line); padding: 1.1rem 0; }
+        summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
+        summary::-webkit-details-marker { display: none; }
+        summary::after { content: "+"; color: var(--orange-2); font-size: 1.3rem; line-height: 1; }
+        details[open] summary::after { content: "–"; }
+        details p { margin: .75rem 0 0; color: var(--soft); }
+
+        /* CTA */
+        .cta {
+            text-align: center; padding: 4rem 2rem; border-radius: 28px; border: 1px solid #5a3a20;
+            background: radial-gradient(70% 120% at 50% 0%, rgba(255, 106, 16, .22), transparent 65%), var(--bg-2);
+        }
+        .cta img { width: 80px; height: 80px; border-radius: 20px; margin: 0 auto 1.5rem; }
+        .cta p { color: var(--soft); max-width: 48ch; margin: 0 auto 2rem; }
+        .note { margin: 2rem auto 0; max-width: 80ch; font-size: .85rem; color: var(--mute); text-align: center; }
+        .note a { color: var(--soft); }
+
+        /* Footer */
+        footer { border-top: 1px solid var(--line); padding: 2.5rem 0 3rem; font-size: .88rem; color: var(--mute); }
+        footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+        footer nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+        footer a { text-decoration: none; }
+        footer a:hover { color: var(--text); }
+
+        /* ---------- Responsive ---------- */
+        @media (max-width: 1000px) {
+            .timeline { grid-template-columns: repeat(3, 1fr); }
+            .grid { grid-template-columns: 1fr 1fr; }
+        }
+        @media (max-width: 960px) {
+            .hero-top, .split, .board { grid-template-columns: 1fr; gap: 2rem; }
+            .split.flip .split-text { order: 0; }
+            .board { padding: 2rem 1.5rem; }
+            .actions { flex-direction: row; flex-wrap: wrap; min-width: 0; }
+        }
+        @media (max-width: 640px) {
+            .tabs a:not([aria-current="page"]) { display: none; }
+            .hero { padding: 3rem 0 2.5rem; }
+            section { padding: 4rem 0; }
+            .timeline, .grid { grid-template-columns: 1fr; }
+            .stats { grid-template-columns: 1fr 1fr; }
+            .stack .screen:nth-child(2) { width: 100%; margin-top: 0; }
+            .radar { width: 210px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            * { transition: none !important; }
+            .radar .sweep { animation: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="nav">
+        <div class="wrap">
+            <a href="../../../devduos.html" class="studio">
+                <img src="../../../assets/devduo_logo.png" alt="" width="30" height="30">
+                DevDuo Software
+            </a>
+            <nav class="tabs" aria-label="Game pages">
+                <a href="aircraftcarrierjetmission_info.html" aria-current="page">Game info</a>
+                <a href="aircraftcarrierjetmission_privacypolicy.html">Privacy</a>
+                <a href="aircraftcarrierjetmission_termsandconditions.html">Terms</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <div class="hero">
+            <div class="wrap">
+                <div class="hero-top">
+                    <div>
+                        <div class="app-id">
+                            <img src="screens/icon.png" alt="Aircraft Carrier: Jet Mission game icon" width="64" height="64">
+                            <div>
+                                <strong>Aircraft Carrier: Jet Mission</strong>
+                                <span>Naval air combat game by DevDuo Software</span>
+                            </div>
+                        </div>
+                        <p class="kick-top">NAVAL AIR COMBAT</p>
+                        <h1>Launch. Strike. <span>Land on deck.</span></h1>
+                        <p class="lede">Taxi to the catapult and launch from your own aircraft carrier. Fly to the target
+                            with your wingmen, take out enemy cities, fleets, airbases and missile sites, dodge incoming
+                            fire with flares, then bring your jet home and land it back on the moving deck.</p>
+                    </div>
+                    <div class="actions">
+                        <a href="https://play.google.com/store/apps/dev?id=4747892129266629665" target="_blank" rel="noopener" class="btn btn-orange">Play on Google Play</a>
+                        <a href="#trailer" class="btn btn-line">Watch the trailer</a>
+                    </div>
+                </div>
+
+                <div class="screen">
+                    <video src="screens/hero-loop.mp4" poster="screens/p05-deck-launch.jpg" autoplay muted loop playsinline
+                        preload="metadata" id="heroLoop" aria-label="A fighter jet launching from the aircraft carrier deck"></video>
+                </div>
+
+                <div class="stats" aria-label="What's in the game">
+                    <div class="stat"><b>14</b><span>Missions</span></div>
+                    <div class="stat"><b>14</b><span>Fighter jets</span></div>
+                    <div class="stat"><b>5</b><span>Helicopters</span></div>
+                    <div class="stat"><b>10</b><span>Carriers</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mission board (signature) -->
+        <section id="missions" style="padding-top:2rem">
+            <div class="wrap">
+                <div class="board">
+                    <div class="radar" aria-hidden="true">
+                        <div class="sweep"></div>
+                        <div class="ship"></div>
+                        <div class="tgt" id="radarTgt" style="left:65%;top:30%"></div>
+                        <div class="lbl" id="radarLbl">TARGET 2.7 KM</div>
+                    </div>
+                    <div>
+                        <span class="kicker">Mission briefing</span>
+                        <h2>14 missions. Every one different.</h2>
+                        <div class="chips" id="misBtns" role="group" aria-label="Missions"></div>
+                        <div class="brief" aria-live="polite">
+                            <span class="tag" id="mTag"></span>
+                            <h3 id="mTitle"></h3>
+                            <p id="mText"></p>
+                        </div>
+                        <p class="auto-note">Tap a mission, or watch the briefing change by itself.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sortie timeline -->
+        <section style="padding-top:1rem">
+            <div class="wrap">
+                <span class="kicker">Every sortie</span>
+                <h2>From the deck and back</h2>
+                <p class="section-lede">Each mission follows the full cycle of a carrier strike.</p>
+                <div class="timeline">
+                    <div class="tl"><h3>Pick your mission</h3><p>Choose time of day, weather and your loadout.</p></div>
+                    <div class="tl"><h3>Choose aircraft</h3><p>Pick a jet or helicopter and the carrier you launch from.</p></div>
+                    <div class="tl"><h3>Catapult launch</h3><p>Taxi to the catapult and take off from the deck.</p></div>
+                    <div class="tl"><h3>Fly to target</h3><p>Follow the marker with up to two wingmen.</p></div>
+                    <div class="tl"><h3>Strike</h3><p>Lock on, fire missiles, drop bombs, pop flares.</p></div>
+                    <div class="tl"><h3>Land on deck</h3><p>Fly through the ring and touch down on your carrier.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section style="padding-top:1rem">
+            <div class="wrap">
+                <div class="split">
+                    <div class="split-text">
+                        <span class="kicker">Your carrier group</span>
+                        <h2>Start every flight on the deck</h2>
+                        <ul>
+                            <li>Taxi to the catapult and launch for real, no instant spawn in the air</li>
+                            <li>Your carrier sails with a full escort group of warships</li>
+                            <li>Wingmen taxi and launch one by one after you</li>
+                            <li>Use Auto Land if you need help bringing the jet home</li>
+                        </ul>
+                    </div>
+                    <div class="stack">
+                        <div class="screen"><img src="screens/p05-deck-launch.jpg" alt="Jet on the carrier deck ready to launch" loading="lazy"></div>
+                        <div class="screen"><img src="screens/p09-carrier-landing.jpg" alt="Lining up to land back on the carrier" loading="lazy"></div>
+                    </div>
+                </div>
+
+                <div class="split flip">
+                    <div class="split-text">
+                        <span class="kicker">The hangar</span>
+                        <h2>29 aircraft and ships</h2>
+                        <ul>
+                            <li>14 fighter jets: strikers, stealth fighters, deltas, swing-wings and jump jets</li>
+                            <li>5 helicopters, from scouts to heavy gunships and assault transports</li>
+                            <li>10 carriers with angled decks, ski-jumps and twin islands</li>
+                            <li>Rotate every model in 3D and compare speed, agility, armour and weapons</li>
+                        </ul>
+                    </div>
+                    <div class="stack">
+                        <div class="screen"><img src="screens/p03-hangar.jpg" alt="The hangar with jets, helicopters and carriers" loading="lazy"></div>
+                        <div class="screen"><img src="screens/p04-mission-select.jpg" alt="Choosing an aircraft for a mission" loading="lazy"></div>
+                    </div>
+                </div>
+
+                <div class="split">
+                    <div class="split-text">
+                        <span class="kicker">Real combat</span>
+                        <h2>The enemy fights back</h2>
+                        <ul>
+                            <li>Air defence, SAM sites and warships fire missiles at you</li>
+                            <li>Drop flares in time or take the hit</li>
+                            <li>Hit only military targets, civilian hits cost you points</li>
+                            <li>Order your wingmen to attack your target, cover you or hunt freely</li>
+                        </ul>
+                    </div>
+                    <div class="stack">
+                        <div class="screen"><img src="screens/p07-city-strike.jpg" alt="Striking targets in a defended city" loading="lazy"></div>
+                        <div class="screen"><img src="screens/p08-armored-column.jpg" alt="Attacking an armoured column" loading="lazy"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature grid -->
+        <section style="padding-top:1rem">
+            <div class="wrap">
+                <span class="kicker">In the cockpit</span>
+                <h2>Everything a carrier pilot needs</h2>
+                <p class="section-lede">Easy to fly, hard to master.</p>
+                <div class="grid">
+                    <div class="card"><div class="ic" aria-hidden="true">🕹️</div><h3>Simple controls</h3><p>Left thumb steers, right pads fire. Boost, flip and climb with one tap.</p></div>
+                    <div class="card"><div class="ic" aria-hidden="true">🎯</div><h3>Lock and fire</h3><p>Missiles, bombs, cannon and flares, with target lock and distance markers.</p></div>
+                    <div class="card"><div class="ic" aria-hidden="true">✈️</div><h3>Wingmen</h3><p>Fly solo or call up to two wingmen and give them orders in flight.</p></div>
+                    <div class="card"><div class="ic" aria-hidden="true">🧰</div><h3>Loadouts</h3><p>Balanced, air superiority, ground strike or long range.</p></div>
+                    <div class="card"><div class="ic" aria-hidden="true">🌧️</div><h3>Weather and time</h3><p>Day, sunset or night, in clear skies, rain, storm or fog.</p></div>
+                    <div class="card"><div class="ic" aria-hidden="true">🗺️</div><h3>Campaign path</h3><p>Clear missions one by one and earn up to three stars each.</p></div>
+                    <div class="card"><div class="ic" aria-hidden="true">🔧</div><h3>Upgrades</h3><p>Earn coins to unlock aircraft and carriers and upgrade armour, engine, missiles and fuel.</p></div>
+                    <div class="card"><div class="ic" aria-hidden="true">⚙️</div><h3>Graphics settings</h3><p>Choose a graphics level that runs smoothly on your phone.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Worlds -->
+        <section style="padding-top:1rem">
+            <div class="wrap">
+                <span class="kicker">Many theaters</span>
+                <h2>Cities, islands, open sea</h2>
+                <p class="section-lede">From coastal cities to mountain islands and offshore platforms.</p>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem" class="worlds">
+                    <div class="screen"><img src="screens/p06-wingmen-flight.jpg" alt="Flying to the target with wingmen" loading="lazy"></div>
+                    <div class="screen"><img src="screens/p11-campaign.jpg" alt="The campaign path" loading="lazy"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trailer -->
+        <section id="trailer" style="padding-top:1rem">
+            <div class="wrap center">
+                <h2>Watch the trailer</h2>
+                <p class="section-lede">See a full carrier strike, from catapult to landing.</p>
+                <button type="button" class="trailer" id="trailerBtn" aria-label="Play the Aircraft Carrier: Jet Mission trailer">
+                    <img src="https://i.ytimg.com/vi/WscxVaAMCws/hqdefault.jpg" alt="" loading="lazy">
+                    <span class="play"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg></span></span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Gallery -->
+        <section style="padding-top:1rem">
+            <div class="wrap">
+                <div class="gallery-head">
+                    <div>
+                        <h2>Screenshots</h2>
+                        <p class="section-lede" style="margin-bottom:2.75rem">Real screens from the game.</p>
+                    </div>
+                    <div class="gal-btns">
+                        <button type="button" id="galPrev" aria-label="Previous screenshots">‹</button>
+                        <button type="button" id="galNext" aria-label="Next screenshots">›</button>
+                    </div>
+                </div>
+                <div class="gallery" id="gallery">
+                    <figure><div class="screen"><img src="screens/p01-home-night.jpg" alt="Your carrier at night" loading="lazy"></div><figcaption>Your carrier at night</figcaption></figure>
+                    <figure><div class="screen"><img src="screens/p05-deck-launch.jpg" alt="Ready on the deck" loading="lazy"></div><figcaption>Ready on the deck</figcaption></figure>
+                    <figure><div class="screen"><img src="screens/p06-wingmen-flight.jpg" alt="Flying with wingmen" loading="lazy"></div><figcaption>Flying with wingmen</figcaption></figure>
+                    <figure><div class="screen"><img src="screens/p07-city-strike.jpg" alt="Harbor city strike" loading="lazy"></div><figcaption>Harbor city strike</figcaption></figure>
+                    <figure><div class="screen"><img src="screens/p08-armored-column.jpg" alt="Armoured column" loading="lazy"></div><figcaption>Armoured column</figcaption></figure>
+                    <figure><div class="screen"><img src="screens/p09-carrier-landing.jpg" alt="Landing back on deck" loading="lazy"></div><figcaption>Landing back on deck</figcaption></figure>
+                    <figure><div class="screen"><img src="screens/p10-mission-complete.jpg" alt="Mission complete" loading="lazy"></div><figcaption>Mission complete</figcaption></figure>
+                    <figure><div class="screen"><img src="screens/p03-hangar.jpg" alt="The hangar" loading="lazy"></div><figcaption>The hangar</figcaption></figure>
+                    <figure><div class="screen"><img src="screens/p04-mission-select.jpg" alt="Choose your aircraft" loading="lazy"></div><figcaption>Choose your aircraft</figcaption></figure>
+                    <figure><div class="screen"><img src="screens/p11-campaign.jpg" alt="Campaign path" loading="lazy"></div><figcaption>Campaign path</figcaption></figure>
+                    <figure><div class="screen"><img src="screens/p02-home-day.jpg" alt="Your carrier group by day" loading="lazy"></div><figcaption>Your carrier group by day</figcaption></figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section style="padding-top:1rem">
+            <div class="wrap">
+                <h2>Questions</h2>
+                <div class="faq">
+                    <details>
+                        <summary>Do I need an account?</summary>
+                        <p>No. There is no sign-up. Your progress, coins, unlocked aircraft and settings are saved on your device.</p>
+                    </details>
+                    <details>
+                        <summary>Can I land the jet myself?</summary>
+                        <p>Yes. Fly through the green ring behind the carrier and touch down on the deck. If you need help, tap Auto Land.</p>
+                    </details>
+                    <details>
+                        <summary>How do I unlock more jets and carriers?</summary>
+                        <p>Earn coins by completing missions and use them in the hangar to keep an aircraft or carrier for good. You can also watch an optional short ad to try a locked one for that mission.</p>
+                    </details>
+                    <details>
+                        <summary>Are ads required?</summary>
+                        <p>The game shows some ads when you launch a mission. Rewarded ads are optional: watch one to try a locked aircraft or carrier, get an infinite loadout, or call a wingman during a flight. Premium is a one-time lifetime purchase that removes ads.</p>
+                    </details>
+                    <details>
+                        <summary>Does it run on low-end phones?</summary>
+                        <p>Yes. Open Settings and pick a lower graphics level for smoother play on older devices.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section style="padding-top:1rem">
+            <div class="wrap">
+                <div class="cta">
+                    <img src="screens/icon.png" alt="" width="80" height="80">
+                    <h2>The deck is clear</h2>
+                    <p>Your carrier group is in position and the first strike is waiting. Take off, pilot.</p>
+                    <a href="https://play.google.com/store/apps/dev?id=4747892129266629665" target="_blank" rel="noopener" class="btn btn-orange">Play on Google Play</a>
+                </div>
+                <p class="note">Aircraft Carrier: Jet Mission is an entertainment game. All aircraft, ships, places, missions and
+                    flight physics are fictional and simplified for gameplay. Read our <a href="aircraftcarrierjetmission_termsandconditions.html">terms and conditions</a>.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <span>© <span id="year">2026</span> DevDuo Software, a Trishul Group company.</span>
+            <nav aria-label="Footer">
+                <a href="aircraftcarrierjetmission_privacypolicy.html">Privacy policy</a>
+                <a href="aircraftcarrierjetmission_termsandconditions.html">Terms and conditions</a>
+                <a href="mailto:support.devduos@thetrishulgroup.com">Support</a>
+                <a href="../../../devduos.html">More games</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce) document.getElementById('heroLoop').pause();
+
+        // ---- Mission board ----
+        const MIS = [
+            { t: 'Harbor City Strike', g: 'City', d: 'Destroy enemy command buildings hidden inside a defended coastal city. Avoid civilian buildings.', b: 15, r: 2.7 },
+            { t: 'Armored Column', g: 'Ground', d: 'Stop a tank column and its air-defence trucks moving along the island road.', b: -25, r: 2.8 },
+            { t: 'Air Superiority', g: 'Air', d: 'Two waves of enemy fighters are inbound. Shoot down all of them.', b: 0, r: 2.3 },
+            { t: 'Fleet Strike', g: 'Water', d: 'Sink enemy warships. They fire missiles back, so keep your flares ready.', b: 30, r: 3.0 },
+            { t: 'Airbase Raid', g: 'Ground', d: 'Hit hangars and parked jets on the enemy island airbase.', b: -12, r: 3.0 },
+            { t: 'Helicopter Hunt', g: 'Air', d: 'Hunt down attack helicopters over a mountain island.', b: 22, r: 2.6 },
+            { t: 'Drone Swarm Defense', g: 'Defend', d: 'Waves of kamikaze drones are diving at your carrier. Protect it.', b: 0, r: 0.4 },
+            { t: 'SAM Suppression', g: 'Ground', d: 'Knock out missile sites and radars in the mountains under heavy fire.', b: -30, r: 3.0 },
+            { t: 'Offshore Platforms', g: 'Water', d: 'Destroy enemy oil platforms guarded by patrol boats.', b: 40, r: 2.8 },
+            { t: 'Tiltrotor Escort', g: 'Escort', d: 'Escort a friendly tiltrotor to the island while enemy jets and helicopters attack it.', b: 0, r: 3.2 },
+            { t: 'Commando Insertion', g: 'Heli', d: 'Fly a helicopter to the landing zone, touch down to drop the team, then return to the carrier.', b: -8, r: 2.6 },
+            { t: 'Sea Rescue', g: 'Heli', d: 'Hover low over the downed pilots at sea to winch them up, then bring them home.', b: 18, r: 2.5 },
+            { t: 'Terror Camp Raid', g: 'Ground', d: 'Hunt hidden militant bunkers, camps and ammo caches in the mountains.', b: -18, r: 3.0 },
+            { t: 'Military Base Strike', g: 'Ground', d: 'Destroy a fortified army base: HQ, barracks, fuel farm, ammo depot and hangars.', b: 8, r: 3.2 }
+        ];
+        const box = document.getElementById('misBtns');
+        let cur = 0, touched = false;
+        MIS.forEach((m, k) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.textContent = m.t;
+            b.onclick = () => { touched = true; show(k); };
+            box.appendChild(b);
+        });
+        function show(k) {
+            cur = k;
+            const m = MIS[k];
+            box.querySelectorAll('button').forEach((b, n) => b.setAttribute('aria-pressed', n === k));
+            document.getElementById('mTag').textContent = m.g;
+            document.getElementById('mTitle').textContent = m.t;
+            document.getElementById('mText').textContent = m.d;
+            // place target on radar by bearing and range
+            const a = (m.b - 90) * Math.PI / 180, rr = Math.min(42, 12 + m.r * 9);
+            const tg = document.getElementById('radarTgt');
+            tg.style.left = (50 + Math.cos(a) * rr) + '%';
+            tg.style.top = (50 + Math.sin(a) * rr) + '%';
+            document.getElementById('radarLbl').textContent = 'TARGET ' + m.r.toFixed(1) + ' KM';
+        }
+        show(0);
+        if (!reduce) setInterval(() => { if (!touched) show((cur + 1) % MIS.length); }, 3200);
+
+        // YouTube trailer loads only when tapped
+        const trailerBtn = document.getElementById('trailerBtn');
+        trailerBtn.addEventListener('click', () => {
+            const f = document.createElement('iframe');
+            f.src = 'https://www.youtube-nocookie.com/embed/WscxVaAMCws?autoplay=1&rel=0&modestbranding=1';
+            f.title = 'Aircraft Carrier: Jet Mission trailer';
+            f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+            f.allowFullscreen = true;
+            trailerBtn.innerHTML = '';
+            trailerBtn.appendChild(f);
+            trailerBtn.style.cursor = 'default';
+        }, { once: true });
+
+        // Gallery buttons
+        const gal = document.getElementById('gallery');
+        const stepW = () => (gal.querySelector('figure')?.offsetWidth || 560) + 20;
+        document.getElementById('galPrev').onclick = () => gal.scrollBy({ left: -stepW(), behavior: 'smooth' });
+        document.getElementById('galNext').onclick = () => gal.scrollBy({ left: stepW(), behavior: 'smooth' });
+    </script>
+    <style>@media (max-width:640px){.worlds{grid-template-columns:1fr!important}}</style>
+</body>
+
+</html>

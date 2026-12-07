@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Privacy Policy - Aircraft Carrier: Jet Mission | DevDuo Software</title>
+    <meta name="theme-color" content="#071c26">
+    <link rel="icon" href="screens/icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #061722; --card: #0b2230; --ink: #eef6fa; --soft: #b9d3dd; --mute: #7fa3b2;
+            --line: #1d4255; --violet: #ff8a3a; --violet-soft: rgba(255, 106, 16, .1); --warn: #ff8a80; --warn-soft: rgba(255, 82, 82, .1);
+            --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        }
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+        body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 1rem;
+            line-height: 1.75; -webkit-font-smoothing: antialiased; padding-bottom: env(safe-area-inset-bottom, 0px); }
+        a { color: var(--violet); }
+        :focus-visible { outline: 2px solid var(--violet); outline-offset: 3px; border-radius: 6px; }
+        .wrap { width: min(1120px, 90vw); margin: 0 auto; }
+        .nav { position: sticky; top: 0; z-index: 50; padding-top: env(safe-area-inset-top, 0px);
+            background: rgba(6, 23, 34, .85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line); }
+        .nav .wrap { height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+        .studio { display: flex; align-items: center; gap: .6rem; text-decoration: none; font-weight: 600;
+            font-size: .95rem; color: var(--ink); }
+        .studio img { width: 30px; height: 30px; border-radius: 8px; }
+        .tabs { display: flex; gap: .25rem; font-size: .9rem; }
+        .tabs a { text-decoration: none; color: var(--mute); padding: .45rem .85rem; border-radius: 999px;
+            font-weight: 500; transition: color .2s; }
+        .tabs a:hover { color: var(--ink); }
+        .tabs a[aria-current="page"] { background: linear-gradient(180deg, #ffa448, #ff6a10); color: #1b0b00; }
+        .doc-head { position: relative; padding: 4rem 0 2.5rem; border-bottom: 1px solid var(--line); background: radial-gradient(60% 140% at 85% 0%, rgba(255, 106, 16, .2), transparent 60%), radial-gradient(50% 120% at 0% 100%, rgba(90, 209, 255, .12), transparent 60%), var(--card); }
+        .app-chip { display: inline-flex; align-items: center; gap: .6rem; font-size: .9rem; color: var(--mute);
+            text-decoration: none; margin-bottom: 1.25rem; }
+        .app-chip img { width: 32px; height: 32px; border-radius: 9px; }
+        h1, article h2 { font-family: "Space Grotesk", system-ui, sans-serif; }
+        .caps { background: var(--warn-soft); border: 1px solid rgba(255, 138, 128, .35); border-radius: 14px; padding: .9rem 1.1rem; list-style: none; margin-left: -1.25rem; }
+        .caps strong { color: var(--warn); }
+        h1 { font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.1; letter-spacing: -.02em; margin: 0 0 .75rem; }
+        .meta { color: var(--mute); font-size: .92rem; margin: 0; }
+        .layout { display: grid; grid-template-columns: 230px 1fr; gap: 4rem; padding: 3rem 0 5rem; }
+        .toc { position: sticky; top: 96px; align-self: start; font-size: .9rem; }
+        .toc strong { display: block; font-size: .8rem; color: var(--mute); margin-bottom: .75rem; font-weight: 600; }
+        .toc ol { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--line); }
+        .toc a { display: block; padding: .3rem 0 .3rem 1rem; margin-left: -2px; border-left: 2px solid transparent;
+            color: var(--mute); text-decoration: none; line-height: 1.4; }
+        .toc a:hover, .toc a.on { color: var(--ink); border-left-color: var(--violet); }
+        article { max-width: 720px; }
+        article h2 { font-size: 1.3rem; line-height: 1.3; margin: 2.75rem 0 .75rem; letter-spacing: -.01em; }
+        article section:first-of-type h2 { margin-top: 0; }
+        article p, article li { color: var(--soft); }
+        article ul { padding-left: 1.25rem; }
+        article li { margin-bottom: .5rem; }
+        article strong { color: var(--ink); }
+        .summary { background: var(--violet-soft); border-radius: 20px; padding: 1.5rem 1.75rem; margin-bottom: 2.5rem; }
+        .summary h2 { margin: 0 0 .5rem; font-size: 1.05rem; }
+        .summary ul { margin: 0; }
+        .summary li { color: var(--ink); }
+        .summary, .highlight { border: 1px solid rgba(255, 138, 58, .35); }
+        .highlight { background: var(--violet-soft); border-radius: 20px; padding: 1.5rem 1.75rem; margin-bottom: 1rem; }
+        .highlight h2 { margin-top: 0 !important; }
+        h1 { color: var(--violet); text-transform: uppercase; font-weight: 800; letter-spacing: .01em; font-size: clamp(2.4rem, 5.5vw, 3.6rem) !important; }
+        h1, article h2 { font-family: "Saira Condensed", system-ui, sans-serif; }
+        article h2 { font-size: 1.6rem; font-weight: 800; letter-spacing: -.01em; text-transform: uppercase; }
+        .data-table { width: 100%; border-collapse: collapse; font-size: .93rem; margin: 1rem 0; }
+        .table-wrap { overflow-x: auto; }
+        .data-table th, .data-table td { text-align: left; padding: .75rem .9rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+        .data-table th { color: var(--ink); background: var(--card); }
+        .data-table td { color: var(--soft); }
+        .app-chip { color: var(--soft); }
+        .disclaimer { background: var(--warn-soft); border: 1px solid rgba(255, 138, 128, .35); border-radius: 20px;
+            padding: 1.5rem 1.75rem; margin: 1.5rem 0 1rem; }
+        .disclaimer h2 { margin-top: 0 !important; color: var(--warn); }
+        .disclaimer p { margin-bottom: 0; color: #ffd6d2; }
+        .contact { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: .5rem 1.75rem; }
+        footer { border-top: 1px solid var(--line); padding: 2.5rem 0 3rem; font-size: .88rem; color: var(--mute); }
+        footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+        footer nav { display: flex; gap: 1.25rem; flex-wrap: wrap; }
+        footer a { text-decoration: none; color: var(--mute); }
+        footer a:hover { color: var(--ink); }
+        @media (max-width: 860px) {
+            .layout { grid-template-columns: 1fr; gap: 2rem; }
+            .toc { position: static; }
+        }
+        @media (max-width: 600px) { .tabs a:not([aria-current="page"]) { display: none; } }
+        @media print { .nav, .toc, footer { display: none; } .layout { display: block; } body, .doc-head, .contact, .summary { background: #fff !important; color: #000; } h1 { color: #000; -webkit-text-fill-color: #000; } article p, article li { color: #222; } }
+    </style>
+</head>
+
+<body>
+    <header class="nav">
+        <div class="wrap">
+            <a href="../../../devduos.html" class="studio">
+                <img src="../../../assets/devduo_logo.png" alt="" width="30" height="30">
+                DevDuo Software
+            </a>
+            <nav class="tabs" aria-label="Game pages">
+                <a href="aircraftcarrierjetmission_info.html">Game info</a>
+                <a href="aircraftcarrierjetmission_privacypolicy.html" aria-current="page">Privacy</a>
+                <a href="aircraftcarrierjetmission_termsandconditions.html">Terms</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="doc-head">
+        <div class="wrap">
+            <a href="aircraftcarrierjetmission_info.html" class="app-chip"><img src="screens/icon.png" alt="" width="32" height="32">Aircraft Carrier: Jet Mission</a>
+            <h1>Privacy Policy</h1>
+            <p class="meta">Last Updated: December 7, 2026</p>
+        </div>
+    </div>
+
+    <main class="wrap layout">
+        <nav class="toc" aria-label="On this page">
+            <strong>On this page</strong>
+            <ol>
+                <li><a href="#about">About This Policy</a></li>
+                <li><a href="#local">Local Data Retention &amp; Deletion Policy</a></li>
+                <li><a href="#notcollect">1. Information We Do Not Collect</a></li>
+                <li><a href="#feedback">2. Send Feedback</a></li>
+                <li><a href="#ads">3. Advertising (Google AdMob)</a></li>
+                <li><a href="#coins">4. Coins &amp; Premium</a></li>
+                <li><a href="#summary">5. Summary of Data</a></li>
+                <li><a href="#permissions">6. Device Permissions</a></li>
+                <li><a href="#choices">7. Your Choices</a></li>
+                <li><a href="#security">8. Security</a></li>
+                <li><a href="#transfers">9. International Transfers</a></li>
+                <li><a href="#children">10. Children's Privacy</a></li>
+                <li><a href="#changes">11. Changes to This Privacy Policy</a></li>
+                <li><a href="#contact">12. Contact Us</a></li>
+            </ol>
+        </nav>
+        <article>
+            <div class="summary">
+                <h2>The short version</h2>
+                <ul>
+                    <li>Your game is saved only on your device. No account is needed.</li>
+                    <li>Ads are served by Google AdMob, which uses your advertising ID. Rewarded ads are optional.</li>
+                    <li>Premium is paid through Google Play. We never see your card details.</li>
+                    <li>Feedback you choose to send reaches us through Google Forms, and we delete it on request.</li>
+                </ul>
+            </div>
+            <section id="about">
+                <h2>About This Policy</h2>
+                <p>DevDuo ("we," "our," or "us") operates the <strong>Aircraft Carrier: Jet Mission</strong> mobile game (the "Service"). This Privacy Policy explains what information the game uses, where it is stored, which third-party services are involved, and how you can delete your data.</p>
+            </section>
+            <section id="local" class="highlight">
+                <h2>Local Data Retention &amp; Deletion Policy</h2>
+                <p><strong>Aircraft Carrier: Jet Mission saves your game on your device only.</strong> We do not run our own servers and we do not upload, synchronize or store your game data in the cloud.</p>
+                <p><strong>What is saved on your device:</strong><br>Your music, sound and graphics settings, your campaign progress and mission stars, your coins, the aircraft and carriers you have unlocked and their upgrades, your daily tasks, your last chosen mission, aircraft, carrier, weather and time of day, and your wingman and auto-gun preferences. This is stored inside the game's private app storage on your phone.</p>
+                <p><strong>How to delete your data:</strong></p>
+                <ul>
+                    <li><strong>Clear all game data:</strong> Go to your device's <em>Settings &gt; Apps &gt; Aircraft Carrier: Jet Mission &gt; Storage &gt; Clear Storage / Clear Data</em>. This permanently erases your progress, coins, unlocks and settings.</li>
+                    <li><strong>Uninstall the game:</strong> Uninstalling permanently removes all locally saved data.</li>
+                    <li><strong>Feedback you sent us:</strong> Email us at the address below and we will delete your feedback messages.</li>
+                </ul>
+            </section>
+            <section id="notcollect">
+                <h2>1. Information We Do Not Collect</h2>
+                <ul>
+                    <li><strong>No account:</strong> The game does not need registration, a user name, a phone number or a password.</li>
+                    <li><strong>No location:</strong> The game does not access your GPS or precise location. All maps and places in the game are fictional.</li>
+                    <li><strong>No camera, microphone, photos, files or contacts:</strong> The game does not access them.</li>
+                </ul>
+            </section>
+            <section id="feedback">
+                <h2>2. Send Feedback</h2>
+                <p>If you choose to send a message through the in-game <em>Send feedback</em> form (in Settings or the pause menu), we receive:</p>
+                <ul>
+                    <li>the topic you selected (bug, feature request, general or payment issue) and the message you wrote,</li>
+                    <li>your email address, only if you enter it (it is required only for payment issues, so we can help you),</li>
+                    <li>the game version and your current level, and your device model and operating system, so we can fix problems.</li>
+                </ul>
+                <p>The form is delivered through Google Forms and stored in our Google account. We use it only to answer you and to fix bugs. We never sell it or use it for advertising.</p>
+            </section>
+            <section id="ads">
+                <h2>3. Advertising (Google AdMob)</h2>
+                <p>Aircraft Carrier: Jet Mission is supported by ads served by <strong>Google AdMob</strong>:</p>
+                <ul>
+                    <li><strong>Interstitial ads</strong> may appear when you launch a mission. They are shown at most about once every 45 seconds.</li>
+                    <li><strong>Rewarded ads</strong> are optional. You choose to watch one to try a locked aircraft or carrier for that mission, to get an infinite loadout (ammo, flares and fuel), or to call a wingman during a flight.</li>
+                </ul>
+                <p>AdMob may collect and use your device's advertising ID (Android Advertising ID), IP address, device information and ad interaction data to show ads, limit how often you see them, measure performance and prevent fraud. Where required by law (for example in the EEA, UK and Switzerland), you will be asked for consent before ads are requested, and you can change your choice later. You can also reset or delete your advertising ID in your device's Google settings. Learn more in <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">How Google uses information from apps that use its services</a>.</p>
+            </section>
+            <section id="coins">
+                <h2>4. Coins &amp; Premium</h2>
+                <p>Coins are an in-game currency earned only by playing. They cannot be bought, sold or exchanged for money, and they are stored only on your device.</p>
+                <p>If you buy Premium (a one-time lifetime purchase that removes ads and unlocks Premium content), the payment is handled entirely by <strong>Google Play</strong>, and purchases are verified through <strong>RevenueCat</strong>, which receives an anonymous app user ID and the purchase details from Google Play. We do not see or store your card or payment details. On your device we only store whether Premium is active. See <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">RevenueCat's Privacy Policy</a>.</p>
+            </section>
+            <section id="summary">
+                <h2>5. Summary of Data</h2>
+                <div class="table-wrap"><table class="data-table">
+                    <thead><tr><th>Data</th><th>Where it goes</th><th>Why</th></tr></thead>
+                    <tbody>
+                        <tr><td>Settings, campaign progress, stars, coins, unlocks, upgrades, daily tasks, Premium status</td><td>Your device only</td><td>To save your game</td></tr>
+                        <tr><td>Advertising ID, IP address, device info, ad interactions</td><td>Google AdMob</td><td>Showing and measuring ads, fraud prevention</td></tr>
+                        <tr><td>Feedback message, topic, optional email, game version, level, device model and operating system</td><td>DevDuo (via Google Forms)</td><td>Support and bug fixing</td></tr>
+                        <tr><td>Purchase information, anonymous app user ID</td><td>Google Play and RevenueCat</td><td>Processing and verifying Premium</td></tr>
+                    </tbody>
+                </table></div>
+            </section>
+            <section id="permissions">
+                <h2>6. Device Permissions</h2>
+                <ul>
+                    <li><strong>Internet and network state:</strong> to load ads, verify purchases and send feedback you choose to submit.</li>
+                    <li><strong>Google Play billing:</strong> to make the Premium purchase.</li>
+                    <li><strong>Advertising ID:</strong> used by Google AdMob as described in section 3.</li>
+                    <li>The game does <strong>not</strong> request location, camera, microphone, storage, contacts or phone access.</li>
+                </ul>
+            </section>
+            <section id="choices">
+                <h2>7. Your Choices</h2>
+                <ul>
+                    <li>Play without any account and without sharing personal information.</li>
+                    <li>Skip rewarded ads at any time, unlock aircraft and carriers with coins earned in the game, or buy Premium to remove ads.</li>
+                    <li>Change your ad consent where offered, or reset or delete your advertising ID in your device settings.</li>
+                    <li>Clear all game data or uninstall the game at any time.</li>
+                </ul>
+            </section>
+            <section id="security">
+                <h2>8. Security</h2>
+                <p>Data sent by the game to Google services and RevenueCat (ads, feedback, purchases) is transferred over encrypted connections (HTTPS). Your saved game stays in the game's private storage on your device.</p>
+            </section>
+            <section id="transfers">
+                <h2>9. International Transfers</h2>
+                <p>Google and RevenueCat may process data on servers outside your country under their own safeguards, as described in their privacy policies.</p>
+            </section>
+            <section id="children">
+                <h2>10. Children's Privacy</h2>
+                <p>Aircraft Carrier: Jet Mission is intended for users aged 13 and older. We do not knowingly collect personal information from children under 13. If you believe a child has sent us personal information through the feedback form, contact us and we will delete it.</p>
+            </section>
+            <section id="changes">
+                <h2>11. Changes to This Privacy Policy</h2>
+                <p>We may update this Privacy Policy from time to time. Changes will appear on this page with a new "Last Updated" date.</p>
+            </section>
+            <section id="contact">
+                <h2>12. Contact Us</h2>
+                <div class="contact">
+                <p>For questions about this Privacy Policy or to request deletion of feedback you sent, contact us at: <a href="mailto:support.devduos@thetrishulgroup.com">support.devduos@thetrishulgroup.com</a></p>
+                <p>DevDuo Software, Pune, India</p>
+                </div>
+            </section>
+        </article>
+    </main>
+
+    <footer>
+        <div class="wrap">
+            <span>© <span id="year">2026</span> DevDuo Software, a Trishul Group company.</span>
+            <nav aria-label="Footer">
+                <a href="aircraftcarrierjetmission_info.html">Game info</a>
+                <a href="aircraftcarrierjetmission_privacypolicy.html">Privacy policy</a>
+                <a href="aircraftcarrierjetmission_termsandconditions.html">Terms and conditions</a>
+                <a href="mailto:support.devduos@thetrishulgroup.com">Support</a>
+            </nav>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+        const links = [...document.querySelectorAll('.toc a')];
+        const io = new IntersectionObserver(es => es.forEach(e => {
+            if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+        }), { rootMargin: '-20% 0px -70% 0px' });
+        document.querySelectorAll('article section').forEach(s => io.observe(s));
+    </script>
+</body>
+
+</html>
