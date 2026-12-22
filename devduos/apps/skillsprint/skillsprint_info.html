@@ -1207,15 +1207,10 @@
                             qualifications or government-recognised certifications.</p>
                     </details>
                     <details>
-                        <summary>Is SkillSprint an official government or exam board app?</summary>
+                        <summary>Is SkillSprint a government app?</summary>
                         <p>No. SkillSprint is an independent learning app by DevDuo Software. It does not represent any
-                            government entity, exam board or recruitment body. Exam prep courses are for practice only.
-                            Always check the official websites for exam notifications, syllabus, dates and results, such
-                            as <a href="https://upsc.gov.in" target="_blank" rel="noopener">upsc.gov.in</a>,
-                            <a href="https://ssc.gov.in" target="_blank" rel="noopener">ssc.gov.in</a>,
-                            <a href="https://indianrailways.gov.in" target="_blank" rel="noopener">indianrailways.gov.in</a>,
-                            <a href="https://nta.ac.in" target="_blank" rel="noopener">nta.ac.in</a> and
-                            <a href="https://www.ibps.in" target="_blank" rel="noopener">ibps.in</a>.</p>
+                            government entity and is not affiliated with any government body, exam board or recruitment
+                            agency. All courses are general learning and practice content.</p>
                     </details>
                     <details>
                         <summary>What does Lifetime Pro include?</summary>
@@ -1238,8 +1233,8 @@
                         rel="noopener" class="btn">View on Google Play</a>
                 </div>
                 <p class="note">SkillSprint is an independent app and does not represent any government entity. Course
-                    titles mention technologies and exams only to describe the topic taught. All trademarks belong to
-                    their owners. Read our <a href="skillsprint_termsandconditions.html">terms and conditions</a>.</p>
+                    titles mention technologies only to describe the topic taught. All trademarks belong to their owners.
+                    Read our <a href="skillsprint_termsandconditions.html">terms and conditions</a>.</p>
             </div>
         </section>
     </main>
@@ -1368,10 +1363,10 @@
                 ['Finance', 'Stock Market Investing, Financial Literacy, Accounting'],
                 ['Tools', 'Microsoft Excel, PowerPoint, Google Drive, ChatGPT, Notion, Trello']
             ],
-            '🎓 Exams': [
-                ['Engineering and medical', 'JEE (PCM), NEET (PCB)'],
-                ['Government jobs', 'UPSC (IAS), SSC, Banking (IBPS), Railway (RRB)'],
-                ['Higher studies', 'CAT (MBA), GATE, Olympiads']
+            '🎓 Exam skills': [
+                ['Entrance prep', 'Engineering Entrance Prep, Medical Entrance Prep, MBA Entrance Prep, Core Engineering Prep'],
+                ['Aptitude and GK', 'Reasoning & Quant Practice, Banking Aptitude Practice, Technical Aptitude Practice, General Studies Mastery, General Knowledge Mastery'],
+                ['School', 'School Competition Prep']
             ],
             '🎨 Design and soft skills': [
                 ['Creative', 'UI/UX Design (Figma), Graphic Design, Video Editing, 3D Modeling (Blender)'],
@@ -1385,14 +1380,8 @@
             catPanel.innerHTML = CATALOG[name].map(([title, list]) =>
                 `<div class="group"><h3>${title}</h3><div class="chips">${list.split(', ').map((c, i) => `<span style="animation-delay:${i * 25}ms">${c}</span>`).join('')}</div></div>`
             ).join('');
-            if (name === '🎓 Exams') {
-                catPanel.innerHTML += `<div class="gov-note"><b>Not a government app.</b> Exam prep courses are independent practice content. SkillSprint is not affiliated with, endorsed by, or representing any government entity, exam board or recruitment body. For official notifications, syllabus and dates, visit:
-                    <a href="https://upsc.gov.in" target="_blank" rel="noopener">UPSC</a>,
-                    <a href="https://ssc.gov.in" target="_blank" rel="noopener">SSC</a>,
-                    <a href="https://indianrailways.gov.in" target="_blank" rel="noopener">Railway Recruitment Boards</a>,
-                    <a href="https://nta.ac.in" target="_blank" rel="noopener">NTA (JEE Main, NEET)</a>,
-                    <a href="https://www.ibps.in" target="_blank" rel="noopener">IBPS (Banking)</a>,
-                    or your state's Public Service Commission website.</div>`;
+            if (name === '🎓 Exam skills') {
+                catPanel.innerHTML += `<div class="gov-note"><b>Not a government app.</b> These are independent practice courses created by DevDuo Software. SkillSprint does not represent any government entity and is not affiliated with any government body, exam board or recruitment agency.</div>`;
             }
         }
         Object.keys(CATALOG).forEach(name => {
